@@ -11,6 +11,7 @@ import './refinements.css'
 import './motion-v3.css'
 import './motion-v4.css'
 import './motion-v5.css'
+import './components/themis/themis.css'
 
 const readRoute = () => {
   const hash = window.location.hash.replace(/^#/, '')
@@ -20,6 +21,7 @@ const readRoute = () => {
 const titles = {
   '/': 'Home', '/work': 'Selected Work', '/experience': 'Experience',
   '/about': 'About', '/contact': 'Contact',
+  '/work/themis': 'Themis | Adaptive RL Minigame',
 }
 
 function DoorTransition({phase, onPanelEnd}) {

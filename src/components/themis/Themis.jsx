@@ -1,0 +1,90 @@
+import React,{useEffect,useRef,useState} from 'react'
+import {loadProfile,newProfile,recordWin,saveProfile} from './progress'
+import {register,rankings,submitWin} from './api'
+import './themis.css'
+
+const base=`${import.meta.env.BASE_URL}themis/`
+const controls=[['left','←','Move left'],['right','→','Move right'],['jump','Jump','Jump'],['dodge','Dodge','Dodge'],['light','Strike','Light attack'],['heavy','Heavy','Heavy attack'],['block','Block','Block or parry'],['magic','Magic','Cast magic'],['heal','Heal','Use healing charge']]
+const defaults={learningRate:.12,earlyFights:10,exploration:.08,replayPasses:4}
+function Modal({title,onClose,children}){
+ const ref=useRef(null)
+ useEffect(()=>{const previous=document.activeElement;ref.current?.focus();return()=>previous?.focus?.()},[])
+ return <div className="tm-modal-backdrop" onKeyDown={e=>{if(e.key==='Escape'){e.stopPropagation();onClose()}if(e.key==='Tab'){const els=[...ref.current.querySelectorAll('button,input,a[href]')].filter(x=>!x.disabled);if(e.shiftKey&&document.activeElement===els[0]){e.preventDefault();els.at(-1)?.focus()}else if(!e.shiftKey&&document.activeElement===els.at(-1)){e.preventDefault();els[0]?.focus()}}}}><section className="tm-modal" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref}><header><h3>{title}</h3><button type="button" className="tm-close" aria-label="Close dialog" onClick={onClose}>×</button></header>{children}</section></div>
+}
+export default function Themis(){
+ const stage=useRef(null),canvas=useRef(null),game=useRef(null),profileRef=useRef(null),syncing=useRef(false),destroyed=useRef(false),script=useRef(null),ready=useRef(false),syncTimer=useRef(null)
+ const [profile,setProfile]=useState(null),[phase,setPhase]=useState('idle'),[progress,setProgress]=useState(0),[error,setError]=useState(''),[notice,setNotice]=useState(''),[dialog,setDialog]=useState(null),[name,setName]=useState(''),[board,setBoard]=useState(null),[boardError,setBoardError]=useState(''),[saves,setSaves]=useState([]),[params,setParams]=useState(defaults),[newSlot,setNewSlot]=useState(null),[full,setFull]=useState(false)
+ const commit=p=>{saveProfile(p);profileRef.current=p;setProfile(p)}
+ const send=(method,value='')=>game.current?.SendMessage('Themis services',method,value)
+ const action=(kind,extra={})=>{send('BrowserAction',JSON.stringify({kind,...extra}));if(['new','load','grim','retry','resume'].includes(kind))requestAnimationFrame(()=>canvas.current?.focus())}
+ const clear=()=>send('ClearTouch')
+ useEffect(()=>{if(dialog===null&&phase==='running')canvas.current?.focus()},[dialog,phase])
+ const sync=async()=>{
+  if(syncing.current||!profileRef.current?.registered)return
+  clearTimeout(syncTimer.current)
+  syncing.current=true
+  try{
+   while(profileRef.current.pending.length){const event=profileRef.current.pending[0];await submitWin(profileRef.current,event);commit({...profileRef.current,pending:profileRef.current.pending.filter(x=>x.episodeId!==event.episodeId)})}
+   setNotice('Leaderboard is up to date.')
+  }catch{setNotice('Your result is saved locally. Leaderboard updates will retry when connected.');syncTimer.current=setTimeout(()=>{if(!destroyed.current)void sync()},60000)}
+  finally{syncing.current=false}
+ }
+ const openBoard=async()=>{clear();send('PauseBrowser');setDialog('leaderboard');setBoardError('');setBoard(null);try{await sync();setBoard((await rankings()).players)}catch(e){setBoardError(e.message)}}
+ useEffect(()=>{
+  destroyed.current=false
+  try{const p=loadProfile();profileRef.current=p;setProfile(p)}catch(e){setError(e.message)}
+  window.themisHost=event=>{
+   if(event.kind==='ready'){ready.current=true;if(game.current){setPhase('running');canvas.current?.focus()}return}
+   if(event.kind==='leaderboard'){void openBoard();return}
+   if(event.kind==='slots'){setSaves(event.saves);return}
+   if(event.kind==='win')try{commit(recordWin(profileRef.current,event));void sync()}catch(e){setNotice('Could not store your ranking: '+e.message)}
+  }
+  const blur=()=>{clear();send('PauseBrowser')},visibility=()=>{if(document.hidden)blur()},fullscreen=()=>setFull(document.fullscreenElement===stage.current)
+  window.addEventListener('blur',blur);document.addEventListener('visibilitychange',visibility);document.addEventListener('fullscreenchange',fullscreen);window.addEventListener('online',sync)
+  return()=>{destroyed.current=true;clearTimeout(syncTimer.current);window.removeEventListener('blur',blur);document.removeEventListener('visibilitychange',visibility);document.removeEventListener('fullscreenchange',fullscreen);window.removeEventListener('online',sync);delete window.themisHost;delete window.themisPlayerId;clear();if(game.current)void game.current.Quit();script.current?.remove()}
+ },[])
+ const start=async()=>{
+  setError('');setPhase('loading')
+  try{
+   if(!profileRef.current?.registered){setPhase('idle');setDialog('name');return}
+   window.themisPlayerId=profileRef.current.id
+   const r=await fetch(base+'game/manifest.json');if(!r.ok)throw new Error('The game files could not be loaded. Please try again.');const manifest=await r.json()
+   if(destroyed.current)return
+   const loader=document.createElement('script');script.current=loader;loader.src=base+'game/'+manifest.loader
+   await new Promise((resolve,reject)=>{loader.onload=resolve;loader.onerror=()=>reject(new Error('The game loader could not be downloaded.'));document.body.appendChild(loader)})
+   const instance=await window.createUnityInstance(canvas.current,{dataUrl:base+'game/'+manifest.data,frameworkUrl:base+'game/'+manifest.framework,codeUrl:base+'game/'+manifest.wasm,streamingAssetsUrl:base+'game/StreamingAssets',companyName:'Themis Studio',productName:'Themis Web',productVersion:'1.0',devicePixelRatio:Math.min(window.devicePixelRatio||1,1.5),showBanner:(message,type)=>{if(type==='error')setError(String(message))}},setProgress)
+   if(destroyed.current){await instance.Quit();return}
+   game.current=instance;if(ready.current){setPhase('running');canvas.current.focus()}void sync()
+  }catch(e){setError(String(e.message||e));setPhase('error')}
+ }
+ const identify=async e=>{
+  e.preventDefault();setError('');setPhase('registering')
+  try{let p=profileRef.current&&!profileRef.current.registered?{...profileRef.current,name:name.trim()}:newProfile(name.trim());commit(p);const registered=await register(p);p={...p,registered:true,name:registered.name};commit(p);setDialog(null);await start()}catch(e){setError(e.message);setPhase('idle')}
+ }
+ const toggleFull=async()=>{
+  try{if(document.fullscreenElement)await document.exitFullscreen();else if(stage.current.requestFullscreen){await stage.current.requestFullscreen();if(matchMedia('(pointer:coarse)').matches)try{await screen.orientation?.lock?.('landscape')}catch{}}else{setFull(v=>!v);setNotice('Expanded player. Use the close button to return to the page.')}}catch{setFull(v=>!v)}finally{if(phase==='running')requestAnimationFrame(()=>canvas.current?.focus())}
+ }
+ const openMenu=()=>{clear();send('PauseBrowser');setNewSlot(null);setDialog('menu');action('slots')}
+ const close=()=>{setDialog(null);if(phase==='running'){action('resume');canvas.current?.focus()}}
+ const playNew=()=>{if(saves.find(x=>x.slot===newSlot)?.exists&&!window.confirm('Replace this save slot? Its current run will be removed.'))return;action('new',{slot:newSlot,parameters:params});setDialog(null)}
+ return <section className="tm-project" aria-label="Themis playable minigame">
+  <div className="tm-toolbar"><div><span className="tm-kicker">PLAYABLE MINIGAME</span><strong>Themis <span>/ Adaptive boss fight</span></strong></div><div className="tm-tools"><button type="button" onClick={openBoard}>Leaderboard</button><button type="button" onClick={()=>{clear();send('PauseBrowser');setDialog('help')}}>Controls</button></div></div>
+  <div className={`tm-player ${full?'tm-expanded':''}`} ref={stage}>
+   <div className="tm-game-bar"><span>{profile?.registered?profile.name:'Themis'}{profile?.registered&&<small>Level {profile.maxLevel} · {profile.score.toLocaleString()} pts</small>}</span><div>{phase==='running'&&<button type="button" onClick={openMenu}>Menu</button>}<button type="button" onClick={toggleFull}>{full?'Exit fullscreen':'Fullscreen'}</button></div></div>
+   <div className="tm-canvas-wrap"><canvas id="themis-canvas" ref={canvas} className={phase==='running'?'':'tm-hidden'} tabIndex={0} aria-label="Themis game. Keyboard controls are described below." onContextMenu={e=>e.preventDefault()}/>
+    {phase!=='running'&&<div className="tm-poster"><div className="tm-poster-title"><p>REINFORCEMENT LEARNING / COMBAT</p><h2>Themis</h2><p>A boss that learns how you fight.</p>{phase==='loading'?<><progress value={progress} max="1" aria-label="Loading Themis"/><p role="status">Loading game · {Math.round(progress*100)}%</p></>:<button type="button" className="tm-primary" disabled={phase==='registering'||Boolean(error&&profile?.registered&&phase==='idle')} onClick={start}>{phase==='error'?'Retry loading':'Play in browser'}</button>}</div></div>}
+   </div>
+   {phase==='running'&&<div className="tm-touch" aria-label="Touch game controls">{controls.map(([key,label,aria])=><button type="button" key={key} className={`tm-touch-${key}`} aria-label={aria} onPointerDown={e=>{e.preventDefault();e.currentTarget.setPointerCapture(e.pointerId);send('SetTouch',key+':1')}} onPointerUp={e=>{e.preventDefault();send('SetTouch',key+':0')}} onPointerCancel={()=>send('SetTouch',key+':0')} onLostPointerCapture={()=>send('SetTouch',key+':0')}>{label}</button>)}</div>}
+   {dialog&&<Modal title={dialog==='name'?'Choose your player name':dialog==='leaderboard'?'Leaderboard':dialog==='menu'?'Game menu':'Controls & saves'} onClose={close}>
+    {dialog==='name'&&<form onSubmit={identify}><p>Your name is public and stays fixed. Progress stays on this browser. Use a nickname, not personal information.</p><label htmlFor="tm-name">Player name</label><input id="tm-name" value={name} onChange={e=>setName(e.target.value)} minLength={2} maxLength={20} pattern="[-a-zA-Z0-9_ ]{2,20}" placeholder="Your nickname" autoComplete="off" required/><p className="tm-fine">2–20 letters, numbers, spaces, underscores or hyphens.</p><button className="tm-primary" disabled={phase==='registering'}>{phase==='registering'?'Creating profile…':'Save name & play'}</button></form>}
+    {dialog==='leaderboard'&&<><p>Ranked by highest normal level reached, then score. Each level keeps your best win score, up to 1,000. Defeating Grim Reaper adds 1,000,000 once.</p>{boardError?<><p role="alert">{boardError}</p><button onClick={openBoard}>Retry</button></>:board===null?<p role="status">Loading rankings…</p>:!board.length?<p>No scores yet. Complete a level to start the board.</p>:<div className="tm-table"><table><thead><tr><th>Rank</th><th>Player</th><th>Level</th><th>Score</th></tr></thead><tbody>{board.map(p=><tr key={p.name} className={p.name===profile?.name?'tm-you':''}><td>{p.rank}</td><td>{p.name}{p.grim===1&&<span title="Defeated Grim Reaper"> · Grim Reaper ✓</span>}</td><td>{p.maxLevel}</td><td>{p.score.toLocaleString()}</td></tr>)}</tbody></table></div>}<p className="tm-fine">Only names and ranking totals are public. Your saves and learning state are not uploaded.</p></>}
+    {dialog==='menu'&&<>{newSlot===null?<><div className="tm-menu-actions"><button className="tm-primary" onClick={close}>Return to game</button><button onClick={()=>{action('grim');setDialog(null)}}>Grim Reaper</button><button onClick={openBoard}>Leaderboard</button></div><h4>Your saves</h4>{saves.map(s=><div className="tm-slot" key={s.slot}><span>Save {s.slot+1}<small>{s.exists?`Level ${s.level}`:'Empty slot'}</small></span>{s.exists&&<button onClick={()=>{action('load',{slot:s.slot});setDialog(null)}}>Continue</button>}<button onClick={()=>{setParams(defaults);setNewSlot(s.slot)}}>New game</button></div>)}<label className="tm-volume">Sound<input type="range" min="0" max="1" step=".05" defaultValue=".7" onChange={e=>action('volume',{volume:Number(e.target.value)})}/></label><a href={base+'credits.txt'} target="_blank" rel="noreferrer">Game credits</a></>:<><p>Save {newSlot+1} · Learning settings stay with this run.</p>{[['learningRate','Learning rate','Update strength',.05,.6,.01],['earlyFights','Early fights','Fast learning duration',3,30,1],['exploration','Exploration','Try new tactics',.02,.35,.01],['replayPasses','Replay passes','Experience reuse',2,12,1]].map(([key,label,detail,min,max,step])=><label className="tm-slider" key={key}><span>{label}<small>{detail}</small></span><output>{params[key]}</output><input type="range" min={min} max={max} step={step} value={params[key]} onChange={e=>setParams({...params,[key]:Number(e.target.value)})}/></label>)}<div className="tm-menu-actions"><button className="tm-primary" onClick={playNew}>Start game</button><button onClick={()=>setNewSlot(null)}>Back</button></div></>}</>}
+    {dialog==='help'&&<><dl className="tm-controls-list">{[['Move','A / D or arrows'],['Jump','Space'],['Dodge','Shift'],['Light / heavy attack','J / K or mouse'],['Block / parry','L'],['Magic / heal','Q / E'],['Pause','Escape']].map(([a,b])=><div key={a}><dt>{a}</dt><dd>{b}</dd></div>)}</dl><p>On phones, use the touch buttons. Fullscreen landscape gives the most room. Menu also provides large buttons for saves and learning settings.</p><p>Saves belong to this browser profile. Clearing site data removes local progress and the identity used to update your ranking. They do not transfer to another device automatically.</p></>}
+    {error&&<p className="tm-error" role="alert">{error}</p>}
+   </Modal>}
+  </div>
+  {error&&!dialog&&<p className="tm-error" role="alert">{error}</p>}
+  <div className="tm-footer"><p>Keyboard, controller or touch. No installation required.</p><span role="status">{notice||'Progress is saved in this browser.'}</span></div>
+  <div className="tm-explainer"><article><h3>Two ways to fight</h3><p>Start a normal run to face a boss that learns between encounters. Learning rate, exploration, early fights and replay passes are adjustable for each save. Grim Reaper uses the separately trained DQN and responds to your current actions and recent playstyle.</p></article><article><h3>What the score measures</h3><p>A normal win earns up to 1,000 points: half from health remaining and half from speed. Wins within a minute earn the full time portion, which decreases to zero at three minutes. Only your best win on each level counts. Grim Reaper awards a one-time million-point bonus.</p></article></div>
+ </section>
+}

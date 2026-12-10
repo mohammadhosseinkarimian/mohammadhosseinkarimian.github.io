@@ -42,3 +42,7 @@ The Rescue Studio case study and interface capture are from the supplied researc
 `tools/export_rescue_studio.py` rechecks each winning controller with the source game's Python policy traversal and exports every permitted hazard transition, terminal state, ISPL input and recorded MCMAS output. Verification downloads include SHA-256 hashes of the exported source artifacts. The bridge and parallel controllers cover 24 and 19 reachable states, respectively. The five-turn bridge deadline is independently confirmed losing.
 
 Model accuracy comes from the supplied checkpoint re-evaluation: 14,599 test records from 180 scenarios and 4,542 OOD records from 49 scenarios. Record-level truth accuracy is separate from initial-state accuracy and full-controller verification. No new training run or general multi-team neural policy is claimed.
+
+## Themis
+
+Themis is the Unity reinforcement learning minigame. The browser release uses the selected dueling Double DQN checkpoint from the completed training run. The 395/416 result is a held-out simulation test, not a human-play study. Normal save-slot learning remains separate. Game artwork, music, fonts and asset credits are listed in the in-game credits and public/themis/credits.txt. Saves and fight history are stored locally in IndexedDB; only names and ranking summaries are submitted to the leaderboard service.

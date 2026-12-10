@@ -1,0 +1,27 @@
+# Themis credits
+
+## Characters and environment
+
+- **Hero Knight** — [LuizMelo](https://luizmelo.itch.io/hero-knight), CC0.
+- **Undead Executioner** — [Kronovi](https://darkpixel-kronovi.itch.io/undead-executioner), used under the creator's game-use terms.
+- **GothicVania Cemetery** — [Ansimuz](https://ansimuz.itch.io/gothicvania-cemetery), CC0.
+
+## Music
+
+**Fantasy Music Starter Pack** — [Cinematsic](https://cinematsic.itch.io/fantasy-music-starter-pack).
+
+- Phase 1: *The Adventurer — Combat*
+- Phase 2: *The Warrior — No Return*
+
+## Effects
+
+- **Spell FX Free** by [heyheythere](https://heyheythere.itch.io/spell-fx) — [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sprite sheets were sliced, resized and tinted for the game.
+- **Gilded Deflection**, from *Painted Spells Free Sample* — [Painted Spells Studio](https://renlandrew77.itch.io/painted-spells-free-sample), used under the included licence.
+
+## Fonts and artwork
+
+- **Cinzel** and **Inter** — [Google Fonts](https://fonts.google.com/), SIL Open Font License. Full notices are included with the fonts.
+- Background and title artwork — OpenAI image tools.
+- Interface, procedural textures, ambience and sound effects — Themis.
+
+Third-party assets retain their original licences. Licence files are kept with the source assets and included in the game's `Licenses` folder. See the linked source pages for any additional terms.

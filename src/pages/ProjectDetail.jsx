@@ -5,6 +5,7 @@ import { External, Link, Reveal, Eyebrow } from '../components/UI'
 import { projects } from '../data/portfolio'
 
 const demos = {
+  'themis': lazy(() => import('../components/themis/Themis')),
   'accident-prediction': lazy(() => import('../components/roadframe/Roadframe')),
   'find-products': lazy(() => import('../components/find-products/FindProducts')),
   'rescue-studio': lazy(() => import('../components/rescue-studio/RescueStudio')),
