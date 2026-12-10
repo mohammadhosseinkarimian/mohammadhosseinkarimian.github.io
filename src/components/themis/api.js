@@ -5,4 +5,4 @@ async function request(path,profile,body){
 }
 export const register=profile=>request('/api/register',null,{id:profile.id,token:profile.token,name:profile.name})
 export const rankings=()=>request('/api/leaderboard')
-export const submitWin=(profile,event)=>request('/api/win',profile,event)
+export const submitWin=(profile,event)=>request('/api/result',profile,event)
