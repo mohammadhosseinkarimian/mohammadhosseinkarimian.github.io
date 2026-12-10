@@ -106,8 +106,21 @@ export const projects = [
     links: [],
   },
   {
+    id: 'escape-room-vr',
+    number: '08', title: 'EscapeRoomVR', subtitle: 'Virtual Reality / Horror Escape Room',
+    short: 'A horror escape room where players explore connected rooms, handle objects and solve environmental puzzles in VR.',
+    category: 'Creative Development', tags: ['Unity', 'C#', 'Virtual Reality', 'Oculus'],
+    year: '2024', featured: true, art: 'escape-room-vr',
+    context: 'Personal game development project',
+    challenge: 'Make escape-room puzzles work through physical interactions: finding clues, moving objects and operating mechanisms while keeping the player immersed in the environment.',
+    approach: 'Built first-person movement and hand interactions with Unity, C# and Oculus controller input. Added object pickup and throwing, rotating levers, doors controlled by puzzle conditions, and object-placement sequences that trigger lighting, sound and scripted scares.',
+    outcome: 'Created a playable VR escape-room prototype combining exploration, puzzles and horror sequences. The gameplay recording shows the rooms and interactions; the repository contains the original scripts and models.',
+    links: [{ label: 'View source on GitHub', url: 'https://github.com/mohammadhosseinkarimian/EscapeRoomVR' }],
+    note: 'The demo on this page is a gameplay recording. The VR project uses headset and controller input.',
+  },
+  {
     id: 'sustainability',
-    number: '08', title: 'Sustainability Assistant Suite', subtitle: 'Sustainability Assistant Suite',
+    number: '09', title: 'Sustainability Assistant Suite', subtitle: 'Sustainability Assistant Suite',
     short: 'Computer vision and connected sensors that help identify waste, spoilage and unnecessary resource use.',
     category: 'Machine Learning', tags: ['Computer Vision', 'Python', 'IoT', 'Sensors'],
     year: '2024', featured: false, art: 'sustain',
@@ -119,7 +132,7 @@ export const projects = [
   },
   {
     id: 'mbti',
-    number: '09', title: 'MBTI Classification Pipeline', subtitle: 'MBTI Personality Classifier',
+    number: '10', title: 'MBTI Classification Pipeline', subtitle: 'MBTI Personality Classifier',
     short: 'A repeatable multi-class machine learning workflow for questionnaire-based prediction.',
     category: 'Machine Learning', tags: ['Python', 'XGBoost', 'Pandas', 'Classification'],
     year: '2024', featured: false, art: 'personality',
@@ -131,7 +144,7 @@ export const projects = [
   },
   {
     id: 'tour-platform',
-    number: '10', title: 'Tour Community Platform', subtitle: 'Tour Community Web Platform',
+    number: '11', title: 'Tour Community Platform', subtitle: 'Tour Community Web Platform',
     short: 'A full-stack destination for publishing tours, discovering experiences and connecting travelers.',
     category: 'Full Stack', tags: ['React', 'REST APIs', 'UI/UX', 'Git'],
     year: '2023', featured: false, art: 'tour',
@@ -143,7 +156,7 @@ export const projects = [
   },
   {
     id: 'nlp-emotion',
-    number: '11', title: 'NLP Sentiment Classification', subtitle: 'Emotion Detection from Text',
+    number: '12', title: 'NLP Sentiment Classification', subtitle: 'Emotion Detection from Text',
     short: 'Text processing and neural sequence models for classifying the tone of movie commentary.',
     category: 'Machine Learning', tags: ['NLP', 'LSTM', 'Transformers', 'Python'],
     year: '2022 / 2023', featured: false, art: 'nlp',
@@ -155,7 +168,7 @@ export const projects = [
   },
   {
     id: 'smart-crib',
-    number: '12', title: 'Smart Crib Monitoring System', subtitle: 'Smart Crib Monitoring',
+    number: '13', title: 'Smart Crib Monitoring System', subtitle: 'Smart Crib Monitoring',
     short: 'A prototype connecting Arduino sensors with Python and lightweight machine learning for alerts.',
     category: 'Creative Development', tags: ['Arduino', 'Python', 'IoT', 'Computer Vision'],
     year: '2022 / 2023', featured: false, art: 'sustain',
@@ -166,7 +179,7 @@ export const projects = [
   },
   {
     id: 'berkeley-pacman',
-    number: '13', title: 'AI Search & Planning Agents', subtitle: 'Berkeley AI Pac-Man',
+    number: '14', title: 'AI Search & Planning Agents', subtitle: 'Berkeley AI Pac-Man',
     short: 'Search, planning, adversarial reasoning and reinforcement learning applied to intelligent game agents.',
     category: 'AI Research', tags: ['Search', 'Minimax', 'Q-Learning', 'Python'],
     year: '2021', featured: false, art: 'agents',
@@ -178,7 +191,7 @@ export const projects = [
   },
   {
     id: 'developer-platform',
-    number: '14', title: 'API Workflow Builder', subtitle: 'API Workflow Builder',
+    number: '15', title: 'API Workflow Builder', subtitle: 'API Workflow Builder',
     short: 'A full-stack visual workflow builder for connecting API events, conditions and actions.',
     category: 'Full Stack', tags: ['JavaScript', 'APIs', 'Docker', 'CI/CD'],
     year: '2021', featured: false, art: 'workflow',

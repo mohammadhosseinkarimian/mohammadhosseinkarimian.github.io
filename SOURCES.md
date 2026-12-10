@@ -46,3 +46,7 @@ Model accuracy comes from the supplied checkpoint re-evaluation: 14,599 test rec
 ## Themis
 
 Themis is the Unity reinforcement learning minigame. The browser release uses the selected dueling Double DQN checkpoint from the completed training run. The 395/416 result is a held-out simulation test, not a human-play study. Normal save-slot learning remains separate. Game artwork, music, fonts and asset credits are listed in the in-game credits and public/themis/credits.txt. Saves and fight history are stored locally in IndexedDB; only names and ranking summaries are submitted to the leaderboard service.
+
+## EscapeRoomVR
+
+Gameplay recording supplied by MohammadHossein Karimian, recorded in April 2024. The preview is a frame from the same recording. Project details are based on [EscapeRoomVR](https://github.com/mohammadhosseinkarimian/EscapeRoomVR), including its movement, object-grabbing, door and puzzle scripts. The video streams are preserved without re-encoding.

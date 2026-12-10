@@ -1,4 +1,1 @@
-export function fitArena(width,height){
- const w=Math.max(1,Math.min(width,height*16/9))
- return {width:w,height:w*9/16}
-}
+export function renderRatio(width,height,dpr){return Math.min(Math.max(1,dpr),3,Math.sqrt(8294400/Math.max(1,width*height)))}

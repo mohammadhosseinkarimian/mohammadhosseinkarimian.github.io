@@ -22,6 +22,7 @@ const titles = {
   '/': 'Home', '/work': 'Selected Work', '/experience': 'Experience',
   '/about': 'About', '/contact': 'Contact',
   '/work/themis': 'Themis | Adaptive RL Minigame',
+  '/work/escape-room-vr': 'EscapeRoomVR | Virtual Reality Escape Room',
 }
 
 function DoorTransition({phase, onPanelEnd}) {
