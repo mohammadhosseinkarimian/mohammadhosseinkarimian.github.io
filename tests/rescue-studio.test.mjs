@@ -9,10 +9,9 @@ const base = new URL('../public/rescue-studio/', import.meta.url)
 const read = name => JSON.parse(readFileSync(new URL(name, base), 'utf8'))
 const missions = ['bridge', 'parallel', 'tight'].map(id => read(`${id}.json`))
 
-test('Rescue Studio follows the existing BDI case study in both project lists', () => {
-  const index = projects.findIndex(project => project.id === 'multi-agent-rescue')
-  assert.equal(projects[index + 1].id, 'rescue-studio')
-  assert.ok(projects[index].featured && projects[index + 1].featured)
+test('Rescue Studio leads the featured project list', () => {
+  assert.equal(projects[0].id, 'rescue-studio')
+  assert.ok(projects[0].featured)
 })
 
 test('saved controller graphs preserve every legal hazard response and state update', () => {

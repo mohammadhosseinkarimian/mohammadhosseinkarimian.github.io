@@ -46,9 +46,9 @@ export function Header({path}){
   return <>
     <header className="site-header">
       <div className="site-header-inner shell">
-        <Link to="/" className="brand" aria-label="MohammadHossein Karimian, home">
+        <Link to="/" className="brand" aria-label="M Karimian, home">
           <span className="brand-mark">M<span className="brand-mark-dot">.</span>K</span>
-          <span className="brand-text">MOHAMMADHOSSEIN<br/>KARIMIAN</span>
+          <span className="brand-text">M<br/>KARIMIAN</span>
         </Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {routes.map(r=><Link key={r.path} to={r.path} className={`nav-link ${active===r.path?'active':''}`} aria-current={active===r.path?'page':undefined}>{r.name}</Link>)}
@@ -112,8 +112,8 @@ export function ScrollProgress(){
   return <div ref={bar} className="scroll-progress" aria-hidden="true"/>
 }
 
-export function Footer(){return <footer className="footer"><div className="shell"><div className="footer-top"><div><Eyebrow>THE NEXT CONVERSATION</Eyebrow><h2>Let’s build <em>what matters.</em></h2><ButtonLink to="/contact" variant="light" icon="arrow">Let's talk</ButtonLink></div><div className="footer-right"><p>I work across applied AI, research and software engineering. Reach out to discuss the work.</p><External href={person.github}><Icon name="github" size={18}/> GITHUB <Icon name="upRight" size={14}/></External><External href={person.linkedin}><Icon name="linkedin" size={18}/> LINKEDIN <Icon name="upRight" size={14}/></External><a href={`mailto:${person.email}`}><Icon name="mail" size={18}/> EMAIL <Icon name="upRight" size={14}/></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} MOHAMMADHOSSEIN KARIMIAN</span><span>RESEARCH / MACHINE LEARNING / SOFTWARE</span><Link to="/" aria-label="Back to home">BACK TO TOP ↑</Link></div></div></footer>}
+export function Footer(){return <footer className="footer"><div className="shell"><div className="footer-top"><div><Eyebrow>THE NEXT CONVERSATION</Eyebrow><h2>Let’s build <em>what matters.</em></h2><ButtonLink to="/contact" variant="light" icon="arrow">Let's talk</ButtonLink></div><div className="footer-right"><p>I work across applied AI, research and game development. Reach out to discuss the work.</p><External href={person.github}><Icon name="github" size={18}/> GITHUB <Icon name="upRight" size={14}/></External><External href={person.linkedin}><Icon name="linkedin" size={18}/> LINKEDIN <Icon name="upRight" size={14}/></External><a href={`mailto:${person.email}`}><Icon name="mail" size={18}/> EMAIL <Icon name="upRight" size={14}/></a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} M KARIMIAN</span><span>RESEARCH / MACHINE LEARNING / GAMES</span><Link to="/" aria-label="Back to home">BACK TO TOP ↑</Link></div></div></footer>}
 
 export function PageIntro({index,tag,title,description}){
-  return <section className="page-intro shell"><div className="page-intro-top"><Eyebrow index={index}>{tag}</Eyebrow><span className="page-intro-counter">MOHAMMADHOSSEIN KARIMIAN</span></div><h1>{title}</h1><p>{description}</p><div className="intro-underline"/></section>
+  return <section className="page-intro shell"><div className="page-intro-top"><Eyebrow index={index}>{tag}</Eyebrow><span className="page-intro-counter">M KARIMIAN</span></div><h1>{title}</h1><p>{description}</p><div className="intro-underline"/></section>
 }

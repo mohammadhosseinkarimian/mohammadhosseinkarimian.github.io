@@ -2,6 +2,7 @@ import React from 'react'
 
 export default function ProjectArt({ type = 'agents', large = false }) {
   const root = React.useId().replaceAll(':', '')
+  if (type === 'fading-echo') return <div className="project-art project-art-fading-echo" aria-hidden="true" style={{background: `linear-gradient(0deg,#13142088,transparent 60%), url(${import.meta.env.BASE_URL}fading-echo/preview.jpg) center / cover`}}><div className="art-overlay-tag"><span className="art-tag-dot"/>FADING ECHO / IN DEVELOPMENT</div></div>
   if (type === 'escape-room-vr') return <div className="project-art" aria-hidden="true" style={{background:`linear-gradient(0deg,#101323aa,transparent 65%),url(${import.meta.env.BASE_URL}escape-room-vr/preview.jpg) center / cover`}}><div className="art-overlay-tag"><span className="art-tag-dot"/>ESCAPE ROOM / VIRTUAL REALITY</div></div>
   if (type === 'themis') return <div className="project-art project-art-themis" aria-hidden="true"><div className="tm-art-player"/><div className="tm-art-boss"/><div className="art-overlay-tag"><span className="art-tag-dot"/>THEMIS / REINFORCEMENT LEARNING</div></div>
   if (type === 'rescue-studio') return <div className="project-art project-art-rescue-studio" aria-hidden="true" style={{background: `linear-gradient(0deg,#13142088,transparent 60%), url(${import.meta.env.BASE_URL}rescue-studio/preview.jpg) center / cover`}}><div className="art-overlay-tag"><span className="art-tag-dot"/>RESCUE / VERIFIED STRATEGIES</div></div>

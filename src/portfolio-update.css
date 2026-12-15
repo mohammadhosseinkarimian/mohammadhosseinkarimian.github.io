@@ -1,0 +1,8 @@
+.closing-with-portrait{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px);align-items:center;gap:clamp(2rem,6vw,7rem)}
+.contact-portrait-reveal{width:100%;min-width:0}.contact-portrait{margin:0;position:relative;isolation:isolate;padding:10px;border:1px solid var(--border);border-radius:42% 42% 22% 22%;background:var(--surface);transform:rotate(3deg);transition:transform .7s cubic-bezier(.2,.8,.2,1),box-shadow .7s;box-shadow:0 20px 60px rgba(var(--accent-rgb),.12)}
+.contact-portrait::before{content:'';position:absolute;inset:-12px;border:1px solid var(--accent);border-radius:inherit;opacity:.25;transform:rotate(-6deg);transition:transform .7s,opacity .7s;z-index:-1}
+.contact-portrait img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:inherit;filter:saturate(.8);transition:filter .7s}
+@media(hover:hover){.contact-portrait:hover{transform:translateY(-9px) rotate(0);box-shadow:0 28px 70px rgba(var(--accent-rgb),.22)}.contact-portrait:hover::before{transform:rotate(4deg);opacity:.6}.contact-portrait:hover img{filter:saturate(1)}}
+.project-fading-echo .detail-heading h1{font-size:clamp(2.5rem,8vw,7.6rem);overflow-wrap:anywhere}.fading-demo .vr-video video{aspect-ratio:16/9}
+@media(max-width:760px){.closing-with-portrait{grid-template-columns:minmax(0,1fr);gap:3rem}.contact-portrait-reveal{width:clamp(180px,65vw,280px);justify-self:center}.closing-with-portrait h2{overflow-wrap:break-word}}
+@media(prefers-reduced-motion:reduce){.contact-portrait,.contact-portrait::before,.contact-portrait img{transition:none;transform:none}}

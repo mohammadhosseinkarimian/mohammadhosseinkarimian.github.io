@@ -24,10 +24,10 @@ export const expertiseAreas = [
     tools: ['Python', 'Java', 'REST APIs'],
   },
   {
-    id: 'web', label: 'Web & UI/UX', short: 'FULL-STACK + DESIGN', icon: 'globe', number: '04',
-    lead: 'Make complex tools usable.',
-    detail: 'Responsive React experiences, interactive 3D interfaces and accessible full-stack products.',
-    tools: ['React', '3D interfaces', 'UI/UX'],
+    id: 'web', label: 'Game developer', short: 'GAME DEVELOPMENT', icon: 'gamepad', number: '04',
+    lead: 'Build worlds worth playing.',
+    detail: 'Unity gameplay, deliberate 2D combat, VR puzzles and stories shaped by player choices.',
+    tools: ['Unity', 'C#', 'Gameplay'],
   },
 ]
 
@@ -52,12 +52,7 @@ function FacetDiagram({kind}) {
       <circle cx="37" cy="22" r="2" fill="currentColor"/><circle cx="46" cy="22" r="2" fill="currentColor"/><circle cx="55" cy="22" r="2" fill="currentColor"/>
       <path d="M73 78h43" opacity=".3"/>
     </>}
-    {kind==='web'&&<>
-      <rect x="18" y="13" width="154" height="80" rx="9" opacity=".57"/>
-      <path d="M18 31h154M44 42h47v39H44zM102 44h47m-47 10h47m-47 10h33m-33 10h42"/>
-      <circle cx="31" cy="22" r="2.5" fill="currentColor"/><circle cx="41" cy="22" r="2.5" fill="currentColor"/><circle cx="51" cy="22" r="2.5" fill="currentColor"/>
-      <path d="m61 60 10 9 12-16" strokeWidth="2.5"/>
-    </>}
+    {kind==='web'&&<><path d="M55 29h80c17 0 26 53 15 56-8 3-20-15-28-18H68c-8 3-20 21-28 18-11-3-2-56 15-56Z"/><path d="M61 41v24M49 53h24" strokeWidth="3"/><circle cx="127" cy="45" r="4"/><circle cx="139" cy="57" r="4"/><path d="M83 48h24M88 57h14" opacity=".4"/></>}
   </svg>
 }
 

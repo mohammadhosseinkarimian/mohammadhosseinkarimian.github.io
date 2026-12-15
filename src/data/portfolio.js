@@ -1,17 +1,26 @@
 // Centralized site content. Edit your biography, case studies and links here.
 export const person = {
-  name: 'MohammadHossein Karimian',
-  firstName: 'MohammadHossein',
+  name: 'M Karimian',
+  firstName: 'M',
   lastName: 'Karimian',
   headline: 'Machine Learning Engineer & AI Researcher',
   location: 'Ottawa, Ontario, Canada',
   email: 'mohammadkarimian122@gmail.com',
   github: 'https://github.com/mohammadhosseinkarimian',
   linkedin: 'https://www.linkedin.com/in/mohammadhossein-karimian/',
-  intro: 'I design intelligent systems, study how autonomous agents make decisions, and turn complex ideas into clear, usable products.',
+  intro: 'I develop games, build machine learning systems, and study how autonomous agents make decisions.',
 }
 
-export const projects = [
+const projectEntries = [
+  {
+    id: 'fading-echo', number: '02', title: 'Fading Echo', subtitle: 'Narrative 2D Souls-like / In development',
+    short: 'A narrative 2D game where choices have consequences, and learning the combat is part of finding your way forward.',
+    category: 'Game Development', tags: ['Unity', 'C#', '2D Combat', 'Narrative'], year: 'In development', featured: true, art: 'fading-echo',
+    context: 'Independent game in development',
+    challenge: 'Bring deliberate, demanding combat together with a story that remembers the choices you make.',
+    approach: 'I am developing a narrative 2D souls-like, inspired by the choice and punishment systems of Undertale. Combat brings together parrying, dodging and learning enemy patterns, alongside exploration and puzzles.',
+    outcome: 'The game is still in development. This early gameplay recording shows some of the combat, environments and interactions I have been working on.', links: [],
+  },
   {
     id: 'find-products',
     number: '01', title: 'Find Products', subtitle: 'Camera Search / Product Discovery',
@@ -203,6 +212,12 @@ export const projects = [
   },
 ]
 
+const projectOrder = ['rescue-studio','fading-echo','find-products','accident-prediction','escape-room-vr','multi-agent-rescue','electricity-forecasting','themis','3d-bouquet'];
+export const projects = [...projectEntries].sort((a,b) => {
+ const rank = id => {const i=projectOrder.indexOf(id);return i<0?projectOrder.length: i};
+ return rank(a.id)-rank(b.id);
+}).map((p,i)=>({...p,number:String(i+1).padStart(2,'0')}));
+
 export const experiences = [
   {
     role: 'Artificial Intelligence Researcher', org: 'Carleton University', date: 'May 2026 to Nov 2026', where: 'Ottawa, Canada', type: 'Research',
@@ -325,7 +340,7 @@ export const skillGroups = [
   { label: 'Intelligent systems', number: '01', skills: ['Machine Learning', 'Deep Learning', 'PyTorch', 'Computer Vision', 'NLP', 'XGBoost', 'Time Series', 'Reinforcement Learning'] },
   { label: 'Research & reasoning', number: '02', skills: ['Multi-Agent Systems', 'Knowledge Representation', 'Formal Verification', 'Epistemic Logic', 'Causal Reasoning', 'Experimental Design'] },
   { label: 'Software engineering', number: '03', skills: ['Python', 'Java', 'C++', 'SQL', 'REST APIs', 'Docker', 'Git', 'CI/CD'] },
-  { label: 'Web & experience', number: '04', skills: ['React', 'JavaScript', 'HTML5', 'CSS', '3D Interfaces', 'PHP', 'WordPress', 'Shopify', 'UI/UX Design'] },
+  { label: 'Game development', number: '04', skills: ['Unity', 'C#', '2D Combat', 'VR', 'Gameplay Systems', 'Narrative Design'] },
 ]
 
-export const categories = ['All work', 'AI Research', 'Machine Learning', 'Full Stack', 'Creative Development']
+export const categories = ['All work', 'Game Development', 'AI Research', 'Machine Learning', 'Full Stack', 'Creative Development']

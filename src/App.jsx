@@ -11,6 +11,7 @@ import './refinements.css'
 import './motion-v3.css'
 import './motion-v4.css'
 import './motion-v5.css'
+import './portfolio-update.css'
 import './components/themis/themis.css'
 
 const readRoute = () => {
@@ -96,7 +97,7 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    document.title = `${titles[path] || (path.startsWith('/work/') ? 'Project' : 'Portfolio')} | MohammadHossein Karimian`
+    document.title = `${titles[path] || (path.startsWith('/work/') ? 'Project' : 'Portfolio')} | M Karimian`
   }, [path])
 
   // Prevent background scrolling while the doors are in motion.

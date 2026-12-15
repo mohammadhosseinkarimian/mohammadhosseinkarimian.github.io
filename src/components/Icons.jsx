@@ -2,6 +2,7 @@ import React from 'react'
 
 export default function Icon({ name, size = 20, strokeWidth = 1.7, className = '', ...props }) {
   const shapes = {
+    gamepad: <><path d="M7 7h10c3 0 6 12 3 13-2 1-4-4-6-4h-4c-2 0-4 5-6 4C1 19 4 7 7 7Z"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11" r=".8"/><circle cx="18" cy="14" r=".8"/></>,
     arrow: <><path d="M4 12h16"/><path d="m13 5 7 7-7 7"/></>,
     upRight: <><path d="M6 18 18 6"/><path d="M8 6h10v10"/></>,
     down: <><path d="M12 4v16"/><path d="m5 13 7 7 7-7"/></>,

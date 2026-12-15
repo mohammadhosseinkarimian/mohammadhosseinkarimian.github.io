@@ -10,7 +10,7 @@ export default function Contact(){
     catch{setCopied('Clipboard unavailable. You can select the email address instead.')}
   }
   return <>
-    <PageIntro index="04" tag="CONTACT" title={<>Let's start a <em>conversation.</em></>} description="Open to conversations about machine learning, AI research, autonomous systems and thoughtful digital products."/>
+    <PageIntro index="04" tag="CONTACT" title={<>Let's start a <em>conversation.</em></>} description="Open to conversations about machine learning, AI research, autonomous systems and game development."/>
     <section className="contact-section shell">
       <div className="contact-simple">
         <Reveal className="contact-info">
@@ -29,7 +29,7 @@ export default function Contact(){
           <div className="contact-direct-icon"><Icon name="send" size={40} strokeWidth={1.3}/></div>
           <h3>Have a project or research question?</h3>
           <p>Send an email directly. No account, signup or on-site form is required.</p>
-          <a className="button button-primary contact-mail-button" href={`mailto:${person.email}?subject=${encodeURIComponent('Hello MohammadHossein')}`}>
+          <a className="button button-primary contact-mail-button" href={`mailto:${person.email}?subject=${encodeURIComponent('Hello M Karimian')}`}>
             Write an email <span className="button-icon"><Icon name="upRight" size={18}/></span>
           </a>
           <div className="contact-direct-footer"><span>OTHER PLACES TO CONNECT</span><div>
