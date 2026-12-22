@@ -13,15 +13,6 @@ export const person = {
 
 const projectEntries = [
   {
-    id: 'fading-echo', number: '02', title: 'Fading Echo', subtitle: 'Narrative 2D Souls-like / In development',
-    short: 'A narrative 2D game where choices have consequences, and learning the combat is part of finding your way forward.',
-    category: 'Game Development', tags: ['Unity', 'C#', '2D Combat', 'Narrative'], year: 'In development', featured: true, art: 'fading-echo',
-    context: 'Independent game in development',
-    challenge: 'Bring deliberate, demanding combat together with a story that remembers the choices you make.',
-    approach: 'I am developing a narrative 2D souls-like, inspired by the choice and punishment systems of Undertale. Combat brings together parrying, dodging and learning enemy patterns, alongside exploration and puzzles.',
-    outcome: 'The game is still in development. This early gameplay recording shows some of the combat, environments and interactions I have been working on.', links: [],
-  },
-  {
     id: 'find-products',
     number: '01', title: 'Find Products', subtitle: 'Camera Search / Product Discovery',
     short: 'A camera search tool that highlights words on packaging and connects readable labels to product information.',
@@ -212,7 +203,7 @@ const projectEntries = [
   },
 ]
 
-const projectOrder = ['rescue-studio','fading-echo','find-products','accident-prediction','escape-room-vr','multi-agent-rescue','electricity-forecasting','themis','3d-bouquet'];
+const projectOrder = ['rescue-studio','find-products','accident-prediction','escape-room-vr','multi-agent-rescue','electricity-forecasting','themis','3d-bouquet'];
 export const projects = [...projectEntries].sort((a,b) => {
  const rank = id => {const i=projectOrder.indexOf(id);return i<0?projectOrder.length: i};
  return rank(a.id)-rank(b.id);
